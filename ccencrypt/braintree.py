@@ -5,6 +5,7 @@ import uuid
 import requests
 
 from ccencrypt.helpers.card import clean_card, expiry, proxies
+from ccencrypt.helpers.useragent import USER_AGENT
 
 BRAINTREE_GQL_URL = "https://payments.braintree-api.com/graphql"
 
@@ -22,7 +23,7 @@ def fingerprint(client_token):
     return data["authorizationFingerprint"]
 
 
-def ccbraintree(client_token, card, month, year, cvv, name="", proxy=None, timeout=30):
+def ccbraintree(client_token, card, month, year, cvv, name="", user_agent=None, proxy=None, timeout=30):
     month, year = expiry(month, year)
     payload = {
         "clientSdkMetadata": {
@@ -54,6 +55,7 @@ def ccbraintree(client_token, card, month, year, cvv, name="", proxy=None, timeo
             "content-type": "application/json",
             "origin": "https://assets.braintreegateway.com",
             "referer": "https://assets.braintreegateway.com/",
+            "user-agent": user_agent or USER_AGENT,
         },
         json=payload,
         proxies=proxies(proxy),

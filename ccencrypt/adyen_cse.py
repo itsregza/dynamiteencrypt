@@ -18,7 +18,6 @@ def normalize_cse_version(version):
 
 
 def cse_extra_fields(version):
-    # Fields the adyen-encrypt JS lib appends to every payload for this version.
     if version == "0_1_18":
         return {"initializeCount": "1", "dfValue": ""}
     if version == "0_1_25":

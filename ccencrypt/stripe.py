@@ -3,12 +3,13 @@ import uuid
 import requests
 
 from ccencrypt.helpers.card import clean_card, expiry, proxies
+from ccencrypt.helpers.useragent import USER_AGENT
 
 STRIPE_PM_URL = "https://api.stripe.com/v1/payment_methods"
 STRIPE_JS = "stripe.js/e2a5fc9c3e; stripe-js-v3/e2a5fc9c3e; card-element"
 
 
-def ccstripe(key, card, month, year, cvc, name="", account=None, proxy=None, timeout=30):
+def ccstripe(key, card, month, year, cvc, name="", account=None, user_agent=None, proxy=None, timeout=30):
     month, year = expiry(month, year)
     data = {
         "type": "card",
@@ -34,6 +35,7 @@ def ccstripe(key, card, month, year, cvc, name="", account=None, proxy=None, tim
             "content-type": "application/x-www-form-urlencoded",
             "origin": "https://js.stripe.com",
             "referer": "https://js.stripe.com/",
+            "user-agent": user_agent or USER_AGENT,
         },
         data=data,
         proxies=proxies(proxy),

@@ -1,11 +1,12 @@
 import requests
 
 from ccencrypt.helpers.card import expiry, proxies, spaced_card
+from ccencrypt.helpers.useragent import USER_AGENT
 
 SHOPIFY_PCI_URL = "https://checkout.pci.shopifyinc.com/sessions"
 
 
-def ccshopify(domain, card, month, year, cvv, name, proxy=None, timeout=30):
+def ccshopify(domain, card, month, year, cvv, name, user_agent=None, proxy=None, timeout=30):
     month, year = expiry(month, year)
     payload = {
         "credit_card": {
@@ -28,6 +29,7 @@ def ccshopify(domain, card, month, year, cvv, name, proxy=None, timeout=30):
             "content-type": "application/json",
             "origin": "https://checkout.pci.shopifyinc.com",
             "referer": "https://checkout.pci.shopifyinc.com/",
+            "user-agent": user_agent or USER_AGENT,
         },
         json=payload,
         proxies=proxies(proxy),

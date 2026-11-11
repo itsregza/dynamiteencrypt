@@ -124,9 +124,9 @@ def ccadyen(
     if str(version).strip() != "4.5.0":
         return ccadyen_cse(encrypt_key, card, month, year, cvc, version=version)
     if not client_key:
-        client_key = "live_SQV7J3WVMNFK3HU33BTUNF5AH4E2L2ZN"
+        raise ValueError("client_key required for version 4.5.0")
     if not domain:
-        domain = "https://minisoshop.co.uk"
+        raise ValueError("domain required for version 4.5.0")
 
     rsa_key = parse_public_key(encrypt_key)
     referrer = secured_fields_referrer(client_key, domain)

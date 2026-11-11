@@ -78,7 +78,7 @@ result["encryptedExpiryYear"]
 result["encryptedSecurityCode"]
 ```
 
-`client_key` and `domain` are optional, but pass the site's own values when you have them.
+`client_key` (the site's Adyen client key) and `domain` (the site's origin) are required for `4.5.0`.
 
 `version` defaults to `"4.5.0"` (Secured Fields). For sites on legacy encryption (`adyenjs_0_1_XX$...`), pass `"0_1_18"`, `"0_1_22"`, `"0_1_23"`, `"0_1_24"` or `"0_1_25"`. Legacy versions ignore `client_key` and `domain`.
 

@@ -11,6 +11,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from ccencrypt.helpers.card import clean_card, expiry, proxies
 from ccencrypt.helpers.encoding import b64url, b64url_decode, jwt_payload
+from ccencrypt.helpers.useragent import USER_AGENT
 
 FLEX_TOKENS_URL = "https://flex.cybersource.com/flex/v2/tokens"
 
@@ -19,11 +20,6 @@ CardTypes = {
     "Visa": "001",
     "MasterCard": "002",
     "AmericanExpress": "003",
-    "Discover": "004",
-    "Diners": "005",
-    "JCB": "007",
-    "Maestro": "042",
-    "ChinaUnionPay": "062",
 }
 
 
@@ -132,8 +128,7 @@ def cccybersource_token(
             "referer": referer or f"{site}/",
         }
 
-    if user_agent:
-        headers["user-agent"] = user_agent
+    headers["user-agent"] = user_agent or USER_AGENT
 
     resp = requests.post(
         FLEX_TOKENS_URL,

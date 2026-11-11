@@ -1,11 +1,12 @@
 import requests
 
 from ccencrypt.helpers.card import clean_card, expiry, proxies
+from ccencrypt.helpers.useragent import USER_AGENT
 
 PAYDOCK_TOKENS_URL = "https://api.paydock.com/v1/payment_sources/tokens"
 
 
-def ccpaydock(public_key, card, month, year, cvv, name, gateway_id="", proxy=None, timeout=30):
+def ccpaydock(public_key, card, month, year, cvv, name, gateway_id="", user_agent=None, proxy=None, timeout=30):
     month, year = expiry(month, year)
     payload = {
         "type": "card",
@@ -26,6 +27,7 @@ def ccpaydock(public_key, card, month, year, cvv, name, gateway_id="", proxy=Non
             "content-type": "application/json",
             "origin": "https://widget.paydock.com",
             "referer": "https://widget.paydock.com/",
+            "user-agent": user_agent or USER_AGENT,
             "x-sdk-type": "client",
             "x-sdk-version": "v1.131.0",
             "x-user-public-key": public_key,
