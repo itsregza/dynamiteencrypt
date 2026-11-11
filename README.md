@@ -78,9 +78,9 @@ result["encryptedExpiryYear"]
 result["encryptedSecurityCode"]
 ```
 
-`client_key` (the site's Adyen client key) and `domain` (the site's origin) are required for `4.5.0`.
+`client_key` (the site's Adyen client key) and `domain` (the site's origin) are required for Secured Fields versions.
 
-`version` defaults to `"4.5.0"` (Secured Fields). For sites on legacy encryption (`adyenjs_0_1_XX$...`), pass `"0_1_18"`, `"0_1_22"`, `"0_1_23"`, `"0_1_24"` or `"0_1_25"`. Legacy versions ignore `client_key` and `domain`.
+`version` defaults to `"4.5.0"` (Secured Fields). Any `4.5.x` is accepted, e.g. `"4.5.1"`. For sites on legacy encryption (`adyenjs_0_1_XX$...`), pass `"0_1_18"`, `"0_1_22"`, `"0_1_23"`, `"0_1_24"` or `"0_1_25"`. Legacy versions ignore `client_key` and `domain`.
 
 ```python
 result = ccencrypt.ccadyen(encrypt_key, card, month, year, cvc, version="0_1_25")

@@ -59,11 +59,11 @@ def jwe_encrypt(payload, public_key):
     return ".".join([header_b64, b64url(wrapped_key), b64url(iv), b64url(ciphertext), b64url(auth_tag)])
 
 
-def secured_fields_referrer(client_key, domain):
+def secured_fields_referrer(client_key, domain, version):
     d = base64.b64encode(domain.encode("utf-8")).decode("ascii")
     return (
         "https://checkoutshopper-live.adyen.com/checkoutshopper/securedfields/"
-        f"{client_key}/4.5.0/securedFields.html?type=card&d={d}"
+        f"{client_key}/{version}/securedFields.html?type=card&d={d}"
     )
 
 
@@ -121,15 +121,16 @@ def ccadyen(
         raise ValueError("missing card details")
     if not encrypt_key:
         raise ValueError("missing encrypt key")
-    if str(version).strip() != "4.5.0":
+    version = str(version).strip()
+    if not version.startswith("4.5."):
         return ccadyen_cse(encrypt_key, card, month, year, cvc, version=version)
     if not client_key:
-        raise ValueError("client_key required for version 4.5.0")
+        raise ValueError(f"client_key required for version {version}")
     if not domain:
-        raise ValueError("domain required for version 4.5.0")
+        raise ValueError(f"domain required for version {version}")
 
     rsa_key = parse_public_key(encrypt_key)
-    referrer = secured_fields_referrer(client_key, domain)
+    referrer = secured_fields_referrer(client_key, domain, version)
     ts = utc_stamp()
     fields = build_card_payloads(card, month, year, cvc, referrer, ts)
 
